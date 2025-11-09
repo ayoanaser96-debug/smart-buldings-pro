@@ -1,0 +1,61 @@
+{
+  "name": "smart-building-management-system",
+  "version": "1.0.0",
+  "description": "A comprehensive Smart Building Management System with IoT integration, energy monitoring, and access control",
+  "main": "backend/dist/app.js",
+  "scripts": {
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run start:dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "start": "pm2 start ecosystem.config.js",
+    "start:prod": "pm2 start ecosystem.config.js --env production",
+    "stop": "pm2 stop ecosystem.config.js",
+    "restart": "pm2 restart ecosystem.config.js",
+    "logs": "pm2 logs",
+    "monit": "pm2 monit",
+    "setup": "./install.sh",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "clean": "rm -rf backend/node_modules frontend/node_modules backend/dist frontend/dist",
+    "reset": "npm run clean && npm run install:all"
+  },
+  "keywords": [
+    "iot",
+    "smart-building",
+    "energy-management",
+    "building-automation",
+    "property-management",
+    "access-control",
+    "mongodb",
+    "react",
+    "typescript",
+    "express"
+  ],
+  "author": "Smart Building Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/smart-building-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/smart-building-system/issues"
+  },
+  "homepage": "https://github.com/your-org/smart-building-system#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
