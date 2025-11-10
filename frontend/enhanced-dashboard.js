@@ -102,7 +102,7 @@ function createEnhancedBuildingDashboard() {
       ">
         
         <!-- Interactive System Overview Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style="
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" style="
           display: grid; 
           grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
           gap: 1.5rem;
@@ -230,6 +230,318 @@ function createEnhancedBuildingDashboard() {
             </div>
           </div>
         </div>
+
+        <!-- Smart Zoning Card -->
+        <div class="group relative cursor-pointer transform transition-all duration-500 hover:scale-105" 
+             onclick="showSmartZoning()"
+             style="
+               position: relative;
+               background: rgba(255, 255, 255, 0.1);
+               backdrop-filter: blur(16px);
+               border-radius: 1rem;
+               padding: 1.5rem;
+               border: 1px solid rgba(255, 255, 255, 0.2);
+               cursor: pointer;
+               transition: all 0.5s ease;
+             "
+             onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 50px -12px rgba(34, 197, 94, 0.2)'"
+             onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'; this.style.boxShadow='none'">
+          <div style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom right, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.2));
+            border-radius: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+          "></div>
+          <div style="position: relative; z-index: 10; color: white;">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center group-hover:animate-bounce">
+                <span class="text-white text-xl">🌐</span>
+              </div>
+              <div class="text-right">
+                <p class="text-3xl font-bold text-white group-hover:text-green-300 transition-colors">15</p>
+                <p class="text-green-400 text-sm">Active Zones</p>
+              </div>
+            </div>
+            <p class="text-blue-200 text-sm font-medium mb-3">Smart Zoning</p>
+            <div class="bg-white/10 rounded-full h-2 overflow-hidden">
+              <div class="bg-gradient-to-r from-green-400 to-emerald-500 h-2 rounded-full w-3/4 animate-pulse"></div>
+            </div>
+            <div class="mt-3 flex items-center text-xs text-green-300">
+              <span class="animate-pulse">●</span>
+              <span class="ml-1">73% energy efficiency</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Predictive Maintenance Card -->
+        <div class="group relative cursor-pointer transform transition-all duration-500 hover:scale-105" 
+             onclick="showPredictiveMaintenance()"
+             style="
+               position: relative;
+               background: rgba(255, 255, 255, 0.1);
+               backdrop-filter: blur(16px);
+               border-radius: 1rem;
+               padding: 1.5rem;
+               border: 1px solid rgba(255, 255, 255, 0.2);
+               cursor: pointer;
+               transition: all 0.5s ease;
+             "
+             onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 50px -12px rgba(239, 68, 68, 0.2)'"
+             onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'; this.style.boxShadow='none'">
+          <div style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom right, rgba(239, 68, 68, 0.2), rgba(220, 38, 127, 0.2));
+            border-radius: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+          "></div>
+          <div style="position: relative; z-index: 10; color: white;">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center group-hover:animate-bounce">
+                <span class="text-white text-xl">🔧</span>
+              </div>
+              <div class="text-right">
+                <p class="text-3xl font-bold text-white group-hover:text-red-300 transition-colors">23</p>
+                <p class="text-red-400 text-sm">Monitored Equipment</p>
+              </div>
+            </div>
+            <p class="text-blue-200 text-sm font-medium mb-3">Predictive Maintenance</p>
+            <div class="bg-white/10 rounded-full h-2 overflow-hidden">
+              <div class="bg-gradient-to-r from-red-400 to-orange-500 h-2 rounded-full w-4/5 animate-pulse"></div>
+            </div>
+            <div class="mt-3 flex items-center text-xs text-red-300">
+              <span class="animate-pulse">●</span>
+              <span class="ml-1">1 critical alert active</span>
+            </div>
+          </div>
+        </div>
+
+              <!-- Occupancy Automation Card -->
+              <div class="group relative cursor-pointer transform transition-all duration-500 hover:scale-105" 
+                   onclick="showOccupancyAutomation()"
+                   style="
+                     position: relative;
+                     background: rgba(255, 255, 255, 0.1);
+                     backdrop-filter: blur(16px);
+                     border-radius: 1rem;
+                     padding: 1.5rem;
+                     border: 1px solid rgba(255, 255, 255, 0.2);
+                     cursor: pointer;
+                     transition: all 0.5s ease;
+                   "
+                   onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 50px -12px rgba(147, 51, 234, 0.2)'"
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'; this.style.boxShadow='none'">
+                <div style="
+                  position: absolute;
+                  inset: 0;
+                  background: linear-gradient(to bottom right, rgba(147, 51, 234, 0.2), rgba(79, 70, 229, 0.2));
+                  border-radius: 1rem;
+                  opacity: 0;
+                  transition: opacity 0.5s ease;
+                "></div>
+                <div style="position: relative; z-index: 10; color: white;">
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center group-hover:animate-bounce">
+                      <span class="text-white text-xl">👥</span>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-3xl font-bold text-white group-hover:text-purple-300 transition-colors">142</p>
+                      <p class="text-purple-400 text-sm">People Detected</p>
+                    </div>
+                  </div>
+                  <p class="text-blue-200 text-sm font-medium mb-3">Occupancy Automation</p>
+                  <div class="bg-white/10 rounded-full h-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-400 to-indigo-500 h-2 rounded-full w-11/12 animate-pulse"></div>
+                  </div>
+                  <div class="mt-3 flex items-center text-xs text-purple-300">
+                    <span class="animate-pulse">●</span>
+                    <span class="ml-1">94.7% detection accuracy</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Room Booking Card -->
+              <div class="group relative cursor-pointer transform transition-all duration-500 hover:scale-105" 
+                   onclick="showRoomBooking()"
+                   style="
+                     position: relative;
+                     background: rgba(255, 255, 255, 0.1);
+                     backdrop-filter: blur(16px);
+                     border-radius: 1rem;
+                     padding: 1.5rem;
+                     border: 1px solid rgba(255, 255, 255, 0.2);
+                     cursor: pointer;
+                     transition: all 0.5s ease;
+                   "
+                   onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 50px -12px rgba(59, 130, 246, 0.2)'"
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'; this.style.boxShadow='none'">
+                <div style="position: relative; z-index: 10; color: white;">
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center group-hover:animate-bounce">
+                      <span class="text-white text-xl">📅</span>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-3xl font-bold text-white group-hover:text-blue-300 transition-colors">12</p>
+                      <p class="text-blue-400 text-sm">Rooms Available</p>
+                    </div>
+                  </div>
+                  <p class="text-blue-200 text-sm font-medium mb-3">Room Booking System</p>
+                  <div class="bg-white/10 rounded-full h-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-400 to-cyan-500 h-2 rounded-full w-4/5 animate-pulse"></div>
+                  </div>
+                  <div class="mt-3 flex items-center text-xs text-blue-300">
+                    <span class="animate-pulse">●</span>
+                    <span class="ml-1">QR access codes ready</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Alerts Card -->
+              <div class="group relative cursor-pointer transform transition-all duration-500 hover:scale-105" 
+                   onclick="showLiveAlerts()"
+                   style="
+                     position: relative;
+                     background: rgba(255, 255, 255, 0.1);
+                     backdrop-filter: blur(16px);
+                     border-radius: 1rem;
+                     padding: 1.5rem;
+                     border: 1px solid rgba(255, 255, 255, 0.2);
+                     cursor: pointer;
+                     transition: all 0.5s ease;
+                   "
+                   onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 50px -12px rgba(239, 68, 68, 0.2)'"
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'; this.style.boxShadow='none'">
+                <div style="position: relative; z-index: 10; color: white;">
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center group-hover:animate-bounce">
+                      <span class="text-white text-xl">🚨</span>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-3xl font-bold text-white group-hover:text-red-300 transition-colors">5</p>
+                      <p class="text-red-400 text-sm">Active Alerts</p>
+                    </div>
+                  </div>
+                  <p class="text-blue-200 text-sm font-medium mb-3">Live Safety & Maintenance</p>
+                  <div class="bg-white/10 rounded-full h-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-400 to-orange-500 h-2 rounded-full w-3/5 animate-pulse"></div>
+                  </div>
+                  <div class="mt-3 flex items-center text-xs text-red-300">
+                    <span class="animate-pulse">●</span>
+                    <span class="ml-1">2 high priority alerts</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Voice Control Card -->
+              <div class="group relative cursor-pointer transform transition-all duration-500 hover:scale-105" 
+                   onclick="showVoiceControl()"
+                   style="
+                     position: relative;
+                     background: rgba(255, 255, 255, 0.1);
+                     backdrop-filter: blur(16px);
+                     border-radius: 1rem;
+                     padding: 1.5rem;
+                     border: 1px solid rgba(255, 255, 255, 0.2);
+                     cursor: pointer;
+                     transition: all 0.5s ease;
+                   "
+                   onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 50px -12px rgba(34, 197, 94, 0.2)'"
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'; this.style.boxShadow='none'">
+                <div style="position: relative; z-index: 10; color: white;">
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center group-hover:animate-bounce">
+                      <span class="text-white text-xl">🎤</span>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-3xl font-bold text-white group-hover:text-green-300 transition-colors">94%</p>
+                      <p class="text-green-400 text-sm">Recognition Rate</p>
+                    </div>
+                  </div>
+                  <p class="text-blue-200 text-sm font-medium mb-3">Voice & AI Assistant</p>
+                  <div class="bg-white/10 rounded-full h-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-400 to-emerald-500 h-2 rounded-full w-11/12 animate-pulse"></div>
+                  </div>
+                  <div class="mt-3 flex items-center text-xs text-green-300">
+                    <span class="animate-pulse">●</span>
+                    <span class="ml-1">AI assistant ready</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visitor Management Card -->
+              <div class="group relative cursor-pointer transform transition-all duration-500 hover:scale-105" 
+                   onclick="showVisitorManagement()"
+                   style="
+                     position: relative;
+                     background: rgba(255, 255, 255, 0.1);
+                     backdrop-filter: blur(16px);
+                     border-radius: 1rem;
+                     padding: 1.5rem;
+                     border: 1px solid rgba(255, 255, 255, 0.2);
+                     cursor: pointer;
+                     transition: all 0.5s ease;
+                   "
+                   onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 50px -12px rgba(168, 85, 247, 0.2)'"
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'; this.style.boxShadow='none'">
+                <div style="position: relative; z-index: 10; color: white;">
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center group-hover:animate-bounce">
+                      <span class="text-white text-xl">👤</span>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-3xl font-bold text-white group-hover:text-purple-300 transition-colors">8</p>
+                      <p class="text-purple-400 text-sm">Today's Visitors</p>
+                    </div>
+                  </div>
+                  <p class="text-blue-200 text-sm font-medium mb-3">Smart Visitor System</p>
+                  <div class="bg-white/10 rounded-full h-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-400 to-pink-500 h-2 rounded-full w-2/3 animate-pulse"></div>
+                  </div>
+                  <div class="mt-3 flex items-center text-xs text-purple-300">
+                    <span class="animate-pulse">●</span>
+                    <span class="ml-1">5 checked in, 3 pending</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Personalized Environment Card -->
+              <div class="group relative cursor-pointer transform transition-all duration-500 hover:scale-105" 
+                   onclick="showPersonalizedEnvironments()"
+                   style="
+                     position: relative;
+                     background: rgba(255, 255, 255, 0.1);
+                     backdrop-filter: blur(16px);
+                     border-radius: 1rem;
+                     padding: 1.5rem;
+                     border: 1px solid rgba(255, 255, 255, 0.2);
+                     cursor: pointer;
+                     transition: all 0.5s ease;
+                   "
+                   onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 50px -12px rgba(6, 182, 212, 0.2)'"
+                   onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'; this.style.boxShadow='none'">
+                <div style="position: relative; z-index: 10; color: white;">
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-cyan-600 rounded-xl flex items-center justify-center group-hover:animate-bounce">
+                      <span class="text-white text-xl">⚙️</span>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-3xl font-bold text-white group-hover:text-cyan-300 transition-colors">22°C</p>
+                      <p class="text-cyan-400 text-sm">Your Preference</p>
+                    </div>
+                  </div>
+                  <p class="text-blue-200 text-sm font-medium mb-3">Personal Environment</p>
+                  <div class="bg-white/10 rounded-full h-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full w-5/6 animate-pulse"></div>
+                  </div>
+                  <div class="mt-3 flex items-center text-xs text-cyan-300">
+                    <span class="animate-pulse">●</span>
+                    <span class="ml-1">Auto-adjusting to your profile</span>
+                  </div>
+                </div>
+              </div>
 
         <!-- Interactive Control Panels -->
         <div id="control-panels" class="space-y-8">
@@ -803,6 +1115,69 @@ function refreshSystemStatus() {
   }, 2000);
 }
 
+// Smart Feature Navigation Functions
+function showSmartZoning() {
+  showToast('Loading Smart Zoning Control Center...', 'info');
+  const root = document.getElementById('root');
+  if (root && typeof createSmartZoningDashboard === 'function') {
+    root.innerHTML = createSmartZoningDashboard();
+    initializeSmartZoning();
+  } else {
+    showToast('Smart Zoning module loading...', 'warning');
+    // Fallback: Load the script dynamically if not available
+    loadSmartFeatureScript('smart-zoning.js', () => {
+      root.innerHTML = createSmartZoningDashboard();
+      initializeSmartZoning();
+    });
+  }
+}
+
+function showPredictiveMaintenance() {
+  showToast('Loading Predictive Maintenance Center...', 'info');
+  const root = document.getElementById('root');
+  if (root && typeof createPredictiveMaintenanceDashboard === 'function') {
+    root.innerHTML = createPredictiveMaintenanceDashboard();
+    initializePredictiveMaintenance();
+  } else {
+    showToast('Predictive Maintenance module loading...', 'warning');
+    // Fallback: Load the script dynamically if not available
+    loadSmartFeatureScript('predictive-maintenance.js', () => {
+      root.innerHTML = createPredictiveMaintenanceDashboard();
+      initializePredictiveMaintenance();
+    });
+  }
+}
+
+function showOccupancyAutomation() {
+  showToast('Loading Occupancy Automation Center...', 'info');
+  const root = document.getElementById('root');
+  if (root && typeof createOccupancyAutomationDashboard === 'function') {
+    root.innerHTML = createOccupancyAutomationDashboard();
+    initializeOccupancyAutomation();
+  } else {
+    showToast('Occupancy Automation module loading...', 'warning');
+    // Fallback: Load the script dynamically if not available
+    loadSmartFeatureScript('occupancy-automation.js', () => {
+      root.innerHTML = createOccupancyAutomationDashboard();
+      initializeOccupancyAutomation();
+    });
+  }
+}
+
+// Helper function to dynamically load smart feature scripts
+function loadSmartFeatureScript(scriptName, callback) {
+  const script = document.createElement('script');
+  script.src = `/${scriptName}`;
+  script.onload = callback;
+  script.onerror = () => {
+    showToast(`Failed to load ${scriptName}`, 'error');
+  };
+  document.head.appendChild(script);
+}
+
 // Export functions
 window.createEnhancedBuildingDashboard = createEnhancedBuildingDashboard;
 window.showSystemDetails = showSystemDetails;
+window.showSmartZoning = showSmartZoning;
+window.showPredictiveMaintenance = showPredictiveMaintenance;
+window.showOccupancyAutomation = showOccupancyAutomation;
